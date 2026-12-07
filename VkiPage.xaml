@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.VkiPage"
+             Title="VKİ Hesaplama"
+             BackgroundColor="#F3F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18" MaximumWidthRequest="520">
+
+            <!-- Ölçü Seçim Kartı -->
+            <Border BackgroundColor="White"
+                    Padding="22"
+                    StrokeThickness="1"
+                    Stroke="#E2E8F0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#1E293B"
+                            Offset="0,6"
+                            Radius="14"
+                            Opacity="0.08" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Boy ve Kilo Seçimi"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="Kilo (kg):" FontAttributes="Bold" FontSize="16" TextColor="#334155" />
+                        <Label x:Name="KiloLabel"
+                               Text="70.0 kg"
+                               FontAttributes="Bold"
+                               FontSize="16"
+                               TextColor="#4F46E5" />
+                    </HorizontalStackLayout>
+
+                    <Slider x:Name="KiloSlider"
+                            Minimum="30"
+                            Maximum="200"
+                            Value="70"
+                            MinimumTrackColor="#4F46E5"
+                            ThumbColor="#4338CA"
+                            ValueChanged="OnDegerChanged" />
+
+                    <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
+                        <Label Text="Boy (cm):" FontAttributes="Bold" FontSize="16" TextColor="#334155" />
+                        <Label x:Name="BoyLabel"
+                               Text="170 cm"
+                               FontAttributes="Bold"
+                               FontSize="16"
+                               TextColor="#4F46E5" />
+                    </HorizontalStackLayout>
+
+                    <Slider x:Name="BoySlider"
+                            Minimum="100"
+                            Maximum="230"
+                            Value="170"
+                            MinimumTrackColor="#4F46E5"
+                            ThumbColor="#4338CA"
+                            ValueChanged="OnDegerChanged" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Dinamik VKİ Sonuç Kartı -->
+            <Border BackgroundColor="White"
+                    Padding="24"
+                    StrokeThickness="1"
+                    Stroke="#E2E8F0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#1E293B"
+                            Offset="0,6"
+                            Radius="14"
+                            Opacity="0.08" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Vücut Kitle İndeksi (VKİ)"
+                           FontSize="15"
+                           TextColor="#64748B"
+                           HorizontalOptions="Center" />
+
+                    <Label x:Name="VkiSonucLabel"
+                           Text="24.22"
+                           FontSize="34"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A"
+                           HorizontalOptions="Center" />
+
+                    <Border BackgroundColor="#EEF2FF"
+                            Padding="16,6"
+                            StrokeThickness="0"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Label x:Name="VkiDurumLabel"
+                               Text="Normal Kilolu"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#4338CA"
+                               HorizontalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

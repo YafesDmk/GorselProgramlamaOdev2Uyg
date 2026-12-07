@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.KrediPage"
+             Title="Kredi Hesaplama"
+             BackgroundColor="#F3F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="520">
+
+            <!-- Kredi Bilgi Kartı -->
+            <Border BackgroundColor="White"
+                    Padding="22"
+                    StrokeThickness="1"
+                    Stroke="#E2E8F0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#1E293B"
+                            Offset="0,6"
+                            Radius="14"
+                            Opacity="0.08" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Kredi Bilgileri"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#0F172A" />
+
+                    <!-- Kredi Türü Seçimi -->
+                    <Label Text="Kredi Türü" FontAttributes="Bold" TextColor="#334155" />
+                    <Border BackgroundColor="#F8FAFC"
+                            Padding="10,2"
+                            StrokeThickness="1"
+                            Stroke="#CBD5E1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Picker x:Name="KrediTuruPicker"
+                                Title="Kredi türü seçiniz"
+                                TextColor="#0F172A">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>İhtiyaç</x:String>
+                                    <x:String>Konut</x:String>
+                                    <x:String>Taşıt</x:String>
+                                    <x:String>Ticari</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Border>
+
+                    <!-- Kredi Tutarı Girişi -->
+                    <Label Text="Kredi Tutarı (TL)" FontAttributes="Bold" TextColor="#334155" />
+                    <Border BackgroundColor="#F8FAFC"
+                            Padding="10,2"
+                            StrokeThickness="1"
+                            Stroke="#CBD5E1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="TutarEntry"
+                               Keyboard="Numeric"
+                               Placeholder="Örn: 10000"
+                               TextColor="#0F172A"
+                               PlaceholderColor="#94A3B8" />
+                    </Border>
+
+                    <!-- Yıllık Faiz Oranı Girişi -->
+                    <Label Text="Faiz Oranı (%)" FontAttributes="Bold" TextColor="#334155" />
+                    <Border BackgroundColor="#F8FAFC"
+                            Padding="10,2"
+                            StrokeThickness="1"
+                            Stroke="#CBD5E1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="FaizEntry"
+                               Keyboard="Numeric"
+                               Placeholder="Örn: 1.39"
+                               TextColor="#0F172A"
+                               PlaceholderColor="#94A3B8" />
+                    </Border>
+
+                    <!-- Vade (Ay) Slider ve Anlık Değer Etiketi -->
+                    <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
+                        <Label Text="Vade (Ay):" FontAttributes="Bold" TextColor="#334155" />
+                        <Label x:Name="VadeLabel"
+                               Text="12 Ay"
+                               FontAttributes="Bold"
+                               TextColor="#4F46E5" />
+                    </HorizontalStackLayout>
+                    <Slider x:Name="VadeSlider"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="12"
+                            MinimumTrackColor="#4F46E5"
+                            ThumbColor="#4338CA"
+                            ValueChanged="OnVadeSliderChanged" />
+
+                    <!-- Hesaplama Butonu -->
+                    <Button x:Name="HesaplaBtn"
+                            Text="Hesapla"
+                            Clicked="OnHesaplaClicked"
+                            BackgroundColor="#4F46E5"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="46"
+                            Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sonuç Kartı -->
+            <Border BackgroundColor="White"
+                    Padding="20"
+                    StrokeThickness="1"
+                    Stroke="#E2E8F0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#1E293B"
+                            Offset="0,4"
+                            Radius="12"
+                            Opacity="0.06" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Hesaplama Özeti"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="#4F46E5" />
+                    <Label x:Name="SonucLabel"
+                           Text="Bilgileri girip Hesapla butonuna basın."
+                           FontSize="15"
+                           TextColor="#1E293B" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
